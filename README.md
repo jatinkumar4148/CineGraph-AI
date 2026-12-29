@@ -55,6 +55,29 @@ Finding movie information with keyword search or a plain chatbot has limits:
 
 Neo4j is a **graph database**. It stores things as nodes and their connections as relationships. Movie data is full of connections (who acted in what, who directed what), so it fits well.
 
+### What is a Cypher query?
+
+**Cypher** is the query language of Neo4j, much like SQL for table databases. It describes the pattern you are looking for: `( )` is a node and `-[ ]->` is a relationship.
+
+Question: *"Which movies has Amitabh Bachchan acted in?"*
+
+```cypher
+MATCH (p:Person {name: "Amitabh Bachchan"})-[:ACTED_IN]->(m:Movie)
+RETURN m.title, m.releaseYear
+ORDER BY m.releaseYear
+```
+
+| Part | Meaning |
+|---|---|
+| `MATCH` | Find this pattern in the graph |
+| `(p:Person {name: ...})` | A person node with this name |
+| `-[:ACTED_IN]->` | Follow the "acted in" connection |
+| `(m:Movie)` | The movie it points to |
+| `RETURN` | What to show in the result |
+| `ORDER BY` | How to sort it |
+
+In this project the LLM writes Cypher for counts, lists and relationship questions. Only read queries are allowed to run.
+
 ### Where the retrieval happens
 
 ```mermaid
