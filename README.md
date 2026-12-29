@@ -78,6 +78,16 @@ ORDER BY m.releaseYear
 
 In this project the LLM writes Cypher for counts, lists and relationship questions. Only read queries are allowed to run.
 
+## 📊 Data & Retrieval
+
+The project uses the `wiki_movie_plots_deduped.csv` dataset as its movie information source.
+
+The application combines:
+
+- Structured movie relationships stored in Neo4j.
+- Semantic vector representations stored in Pinecone.
+- Contextual retrieval and response generation using Groq and LangChain.
+
 ### Where the retrieval happens
 
 ```mermaid
@@ -229,6 +239,9 @@ flowchart TD
 
 A small sample of the graph, using real records from the dataset (not every cast member is shown):
 
+<img width="2400" height="1680" alt="knowledge-graph" src="https://github.com/user-attachments/assets/7d0bb800-d6d2-4417-89d5-0cc48f00303a" />
+
+
 ```mermaid
 %%{init: {'themeVariables': {'lineColor': '#8b5cf6', 'fontSize': '15px'}, 'flowchart': {'curve': 'basis'}}}%%
 flowchart LR
@@ -305,16 +318,6 @@ This project uses **Wikipedia Movie Plots** from Kaggle.
 3. Put `wiki_movie_plots_deduped.csv` in the project root, next to `main.py`.
 
 > **Note:** The app currently loads only the first **1000 Bollywood movies** in the file, so answers and counts are limited to that subset.
-
-## 📊 Data & Retrieval
-
-The project uses the `wiki_movie_plots_deduped.csv` dataset as its movie information source.
-
-The application combines:
-
-- Structured movie relationships stored in Neo4j.
-- Semantic vector representations stored in Pinecone.
-- Contextual retrieval and response generation using Groq and LangChain.
 
 ## ⚙️ Setup
 
