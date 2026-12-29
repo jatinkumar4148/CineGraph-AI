@@ -47,6 +47,29 @@ Finding movie information with keyword search or a plain chatbot has limits:
 - **Pagination and export:** 50 records per page, with CSV export for larger results.
 - **Relationship repair mode:** audits cast, director and genre links against the CSV (dry run by default).
 
+🕸️ What is a Graph Database?
+
+A graph database stores data as nodes (things) and relationships (the connections between them) instead of rows and tables. This makes connected questions, such as who worked with whom, easy to answer. This project uses Neo4j.
+
+How it looks after it is built
+
+Run this query in Neo4j to see the graph:
+
+cypher
+MATCH (n)
+OPTIONAL MATCH (n)-[r]->(m)
+RETURN n, r, m;
+
+In these screenshots, 🟢 green nodes are movies, 🟤 olive nodes are people and 🔵 blue nodes are genres.
+
+<img width="1178" height="594" alt="neo4j-graph-1" src="https://github.com/user-attachments/assets/4b5ac2d1-2054-4cd4-b386-2dbf5d023f52" />
+
+<img width="1175" height="592" alt="neo4j-graph-2" src="https://github.com/user-attachments/assets/8a932316-c294-4ce6-ab68-687d8cb9fa3b" />
+<img width="1178" height="591" alt="neo4j-graph-3" src="https://github.com/user-attachments/assets/2ec41314-a6c3-4b38-85c0-c20931f37582" />
+<img width="1172" height="587" alt="neo4j-graph-4" src="https://github.com/user-attachments/assets/125001ee-7ad5-436f-b494-9e2990c68b95" />
+<img width="1181" height="553" alt="neo4j-graph-5" src="https://github.com/user-attachments/assets/a80f6fce-1104-4089-8ff9-969f0828b66c" />
+
+
 ## 🔗 RAG and GraphRAG in This Project
 
 **RAG** (Retrieval-Augmented Generation) means: first fetch relevant data, then let the LLM answer using it.
