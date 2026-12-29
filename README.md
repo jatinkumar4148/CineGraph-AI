@@ -69,7 +69,50 @@ In these screenshots, 🟢 green nodes are movies, 🟤 olive nodes are people a
 <img width="1172" height="587" alt="neo4j-graph-4" src="https://github.com/user-attachments/assets/125001ee-7ad5-436f-b494-9e2990c68b95" />
 <img width="1182" height="582" alt="Neo4j5" src="https://github.com/user-attachments/assets/b8239068-657e-42e1-9cda-008b763e2c1c" />
 
+### Knowledge graph
 
+A small sample of the graph, using real records from the dataset (not every cast member is shown):
+
+<img width="2400" height="1680" alt="knowledge-graph" src="https://github.com/user-attachments/assets/7d0bb800-d6d2-4417-89d5-0cc48f00303a" />
+
+
+```mermaid
+%%{init: {'themeVariables': {'lineColor': '#8b5cf6', 'fontSize': '15px'}, 'flowchart': {'curve': 'basis'}}}%%
+flowchart LR
+    RS(("👤 Ramesh<br/>Sippy")) -- DIRECTED --> SH(("🎬 Sholay<br/>1975"))
+    YC(("👤 Yash<br/>Chopra")) -- DIRECTED --> DE(("🎬 Deewaar<br/>1975"))
+    CB(("👤 Chandra<br/>Barot")) -- DIRECTED --> DO(("🎬 Don<br/>1978"))
+    RK(("👤 Raj<br/>Khosla")) -- DIRECTED --> DS(("🎬 Dostana<br/>1980"))
+
+    AB(("⭐ Amitabh<br/>Bachchan")) -- ACTED_IN --> SH & DE & DO & DS
+    DH(("👤 Dharmendra")) -- ACTED_IN --> SH
+    SK(("👤 Shashi<br/>Kapoor")) -- ACTED_IN --> DE
+    ZA(("👤 Zeenat<br/>Aman")) -- ACTED_IN --> DO & DS
+    PR(("👤 Pran")) -- ACTED_IN --> DO & DS
+
+    SH -- HAS_GENRE --> G1(("🎭 drama, action,<br/>romance"))
+    DE -- HAS_GENRE --> G2(("🎭 drama"))
+    DO -- HAS_GENRE --> G3(("🎭 action"))
+
+    classDef movie fill:#f59e0b,stroke:#fff,stroke-width:3px,color:#111
+    classDef person fill:#3b82f6,stroke:#fff,stroke-width:3px,color:#fff
+    classDef star fill:#ec4899,stroke:#fff,stroke-width:4px,color:#fff
+    classDef genre fill:#10b981,stroke:#fff,stroke-width:3px,color:#111
+    class SH,DE,DO,DS movie
+    class RS,YC,CB,RK,DH,SK,ZA,PR person
+    class AB star
+    class G1,G2,G3 genre
+```
+
+🟠 Movie  🔵 Person  🩷 Shared actor in this example  🟢 Genre
+
+One actor connects many movies, so questions about relationships become simple graph queries:
+
+```cypher
+MATCH (a:Person {name: "Amitabh Bachchan"})-[:ACTED_IN]->(m:Movie)
+RETURN m.title, m.releaseYear
+ORDER BY m.releaseYear
+```
 
 ## 🔗 RAG and GraphRAG in This Project
 
@@ -258,51 +301,6 @@ flowchart TD
 | `vector_tool` | Themes and scenes across movies | "Movies about two friends" | Pinecone |
 
 **Why two databases?** Neo4j is good at exact facts such as "who acted with whom". Pinecone is good at finding text with a similar meaning, even when the words differ.
-
-### Knowledge graph
-
-A small sample of the graph, using real records from the dataset (not every cast member is shown):
-
-<img width="2400" height="1680" alt="knowledge-graph" src="https://github.com/user-attachments/assets/7d0bb800-d6d2-4417-89d5-0cc48f00303a" />
-
-
-```mermaid
-%%{init: {'themeVariables': {'lineColor': '#8b5cf6', 'fontSize': '15px'}, 'flowchart': {'curve': 'basis'}}}%%
-flowchart LR
-    RS(("👤 Ramesh<br/>Sippy")) -- DIRECTED --> SH(("🎬 Sholay<br/>1975"))
-    YC(("👤 Yash<br/>Chopra")) -- DIRECTED --> DE(("🎬 Deewaar<br/>1975"))
-    CB(("👤 Chandra<br/>Barot")) -- DIRECTED --> DO(("🎬 Don<br/>1978"))
-    RK(("👤 Raj<br/>Khosla")) -- DIRECTED --> DS(("🎬 Dostana<br/>1980"))
-
-    AB(("⭐ Amitabh<br/>Bachchan")) -- ACTED_IN --> SH & DE & DO & DS
-    DH(("👤 Dharmendra")) -- ACTED_IN --> SH
-    SK(("👤 Shashi<br/>Kapoor")) -- ACTED_IN --> DE
-    ZA(("👤 Zeenat<br/>Aman")) -- ACTED_IN --> DO & DS
-    PR(("👤 Pran")) -- ACTED_IN --> DO & DS
-
-    SH -- HAS_GENRE --> G1(("🎭 drama, action,<br/>romance"))
-    DE -- HAS_GENRE --> G2(("🎭 drama"))
-    DO -- HAS_GENRE --> G3(("🎭 action"))
-
-    classDef movie fill:#f59e0b,stroke:#fff,stroke-width:3px,color:#111
-    classDef person fill:#3b82f6,stroke:#fff,stroke-width:3px,color:#fff
-    classDef star fill:#ec4899,stroke:#fff,stroke-width:4px,color:#fff
-    classDef genre fill:#10b981,stroke:#fff,stroke-width:3px,color:#111
-    class SH,DE,DO,DS movie
-    class RS,YC,CB,RK,DH,SK,ZA,PR person
-    class AB star
-    class G1,G2,G3 genre
-```
-
-🟠 Movie  🔵 Person  🩷 Shared actor in this example  🟢 Genre
-
-One actor connects many movies, so questions about relationships become simple graph queries:
-
-```cypher
-MATCH (a:Person {name: "Amitabh Bachchan"})-[:ACTED_IN]->(m:Movie)
-RETURN m.title, m.releaseYear
-ORDER BY m.releaseYear
-```
 
 **How to read the graph:** circles are *nodes* (things) and arrows are *relationships* (how they connect).
 
