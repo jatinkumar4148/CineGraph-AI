@@ -67,7 +67,8 @@ In these screenshots, 🟢 green nodes are movies, 🟤 olive nodes are people a
 <img width="1175" height="592" alt="neo4j-graph-2" src="https://github.com/user-attachments/assets/8a932316-c294-4ce6-ab68-687d8cb9fa3b" />
 <img width="1178" height="591" alt="neo4j-graph-3" src="https://github.com/user-attachments/assets/2ec41314-a6c3-4b38-85c0-c20931f37582" />
 <img width="1172" height="587" alt="neo4j-graph-4" src="https://github.com/user-attachments/assets/125001ee-7ad5-436f-b494-9e2990c68b95" />
-<img width="1181" height="553" alt="neo4j-graph-5" src="https://github.com/user-attachments/assets/a80f6fce-1104-4089-8ff9-969f0828b66c" />
+<img width="1182" height="582" alt="Neo4j5" src="https://github.com/user-attachments/assets/b8239068-657e-42e1-9cda-008b763e2c1c" />
+
 
 
 ## 🔗 RAG and GraphRAG in This Project
