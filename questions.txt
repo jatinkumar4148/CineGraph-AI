@@ -1,0 +1,21 @@
+###General and date-related queries
+1. republic day of india
+2. date of republic day of india
+3. count of movies after 1999
+4. give me all the movie released in 2005
+5. kis year tak ki movie ka data hai tere pass
+6. total how many movies released between these years
+Actor-related queries
+7. give me the movie jisme amitabh bachan and shashi kapoor ho
+8. tell me about the movie of amitabh bachan
+9. in which movie he was don
+10. count of amitabh bachan movie
+Movie story and information queries
+11. story of dostana
+12. story of don
+13. tell me the complete story of Sholay
+14. story of don and also tell me who have acted in that movie
+15. story of Sholay and tell me its director and cast
+Release-year queries
+
+16. give me all movies released after 1947

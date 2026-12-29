@@ -1,0 +1,6 @@
+.venv/
+.env
+.ingestion_state.json
+wiki_movie_plots_deduped.csv
+__pycache__/
+*.pyc
