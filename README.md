@@ -47,7 +47,15 @@ Finding movie information with keyword search or a plain chatbot has limits:
 - **Pagination and export:** 50 records per page, with CSV export for larger results.
 - **Relationship repair mode:** audits cast, director and genre links against the CSV (dry run by default).
 
-🕸️ What is a Graph Database?
+## 🔗 RAG and GraphRAG in This Project
+
+**RAG** (Retrieval-Augmented Generation) means: first fetch relevant data, then let the LLM answer using it.
+
+### What is Neo4j and why use it?
+
+Neo4j is a **graph database**. It stores things as nodes and their connections as relationships. Movie data is full of connections (who acted in what, who directed what), so it fits well.
+
+### 🕸️ What is a Graph Database?
 
 A graph database stores data as nodes (things) and relationships (the connections between them) instead of rows and tables. This makes connected questions, such as who worked with whom, easy to answer. This project uses Neo4j.
 
@@ -113,14 +121,6 @@ MATCH (a:Person {name: "Amitabh Bachchan"})-[:ACTED_IN]->(m:Movie)
 RETURN m.title, m.releaseYear
 ORDER BY m.releaseYear
 ```
-
-## 🔗 RAG and GraphRAG in This Project
-
-**RAG** (Retrieval-Augmented Generation) means: first fetch relevant data, then let the LLM answer using it.
-
-### What is Neo4j and why use it?
-
-Neo4j is a **graph database**. It stores things as nodes and their connections as relationships. Movie data is full of connections (who acted in what, who directed what), so it fits well.
 
 ### What is a Cypher query?
 
